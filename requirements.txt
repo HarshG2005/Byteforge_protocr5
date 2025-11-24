@@ -1,0 +1,9 @@
+gymnasium
+miniworld
+stable-baselines3
+shimmy>=1.0.a0
+streamlit
+pandas
+plotly
+torch
+opencv-python
