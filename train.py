@@ -27,7 +27,7 @@ class StreamlitCallback(BaseCallback):
 
 # --- MAIN TRAINING LOOP ---
 def start_training():
-    print("🚀 ByteForge Engine Starting...")
+    print("🚀 NeuroNav Engine Starting...")
     print("--------------------------------")
     print("1. Initializing 3D Environment (MiniWorld)...")
     
@@ -53,7 +53,7 @@ def start_training():
     checkpoint_callback = CheckpointCallback(
         save_freq=1000, 
         save_path=MODEL_DIR, 
-        name_prefix='byteforge_agent'
+        name_prefix='neuronav_agent'
     )
 
     print("3. Training Started! (Press Ctrl+C to stop)")
@@ -62,11 +62,11 @@ def start_training():
     try:
         # Train for 100,000 steps (approx 10-15 mins on CPU)
         model.learn(total_timesteps=100000, callback=[checkpoint_callback, StreamlitCallback()])
-        model.save("byteforge_final_model")
+        model.save("neuronav_final_model")
         print("✅ Training Complete! Model saved.")
     except KeyboardInterrupt:
         print("\n⚠️ Training Interrupted. Saving current progress...")
-        model.save("byteforge_interrupted_model")
+        model.save("neuronav_interrupted_model")
     finally:
         env.close()
 

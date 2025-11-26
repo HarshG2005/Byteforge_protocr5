@@ -1,8 +1,8 @@
-ByteForge: Autonomous 3D Agent Prototype
+NeuroNav: Autonomous 3D Agent Prototype
 
-Code Red 3.0 Submission - Team ByteForge
+Code Red 3.0 Submission - Team NeuroNav
 
-This is the Round 1 Prototype for the ByteForge Autonomous Agent. It demonstrates a Reinforcement Learning (RL) pipeline connected to a live dashboard.
+This is the Round 1 Prototype for the NeuroNav Autonomous Agent. It demonstrates a Reinforcement Learning (RL) pipeline connected to a live dashboard.
 
 🛠️ Setup
 

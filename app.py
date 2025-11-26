@@ -12,7 +12,7 @@ import psutil
 
 # --- PAGE CONFIG ---
 st.set_page_config(
-    page_title="ByteForge Prototype",
+    page_title="NeuroNav Prototype",
     page_icon="🤖",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -80,7 +80,7 @@ def check_process_status():
 # --- SIDEBAR ---
 with st.sidebar:
     st.image("https://img.icons8.com/color/96/artificial-intelligence.png", width=80)
-    st.title("ByteForge")
+    st.title("NeuroNav")
     st.caption("Code Red 3.0 Prototype")
     st.divider()
     
