@@ -1,0 +1,74 @@
+🚀 NeuroNav Engine v2.0 Starting...
+==================================================
+📍 Environment: MiniWorld-Hallway-v0 (hallway)
+🔄 Parallel Envs: 1
+🔄 Parallel Envs: 1
+🧠 Agent Architecture: RecurrentPPO (LSTM)
+📊 Total Timesteps: 500,000
+==================================================
+1. Initializing Environment(s)...
+Falling back to num_samples=8
+   ✅ Created single environment
+2. Initializing Agent...
+Using cpu device
+Wrapping the env in a DummyVecEnv.
+Wrapping the env in a VecTransposeImage.
+   ✅ RecurrentPPO Agent initialized (LSTM Policy)
+3. Training Started!
+   → Run 'streamlit run app.py' to monitor
+   → Press Ctrl+C to stop and save
+
+Logging to ./tensorboard_logs/RecurrentPPO_4
+🏁 Environment closed.
+Traceback (most recent call last):
+  File "C:\Users\76311\OneDrive\Desktop\Active\Bytte_proto\train.py", line 208, in <module>
+    start_training(
+    ~~~~~~~~~~~~~~^
+        env_difficulty=args.env,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        use_recurrent=args.recurrent
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\76311\OneDrive\Desktop\Active\Bytte_proto\train.py", line 156, in start_training
+    model.learn(
+    ~~~~~~~~~~~^
+        total_timesteps=TRAINING_CONFIG["total_timesteps"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        callback=[checkpoint_callback, progress_callback],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        progress_bar=True,
+        ^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\76311\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\sb3_contrib\ppo_recurrent\ppo_recurrent.py", line 450, in learn
+    return super().learn(
+           ~~~~~~~~~~~~~^
+        total_timesteps=total_timesteps,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        progress_bar=progress_bar,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\76311\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\stable_baselines3\common\on_policy_algorithm.py", line 311, in learn
+    total_timesteps, callback = self._setup_learn(
+                                ~~~~~~~~~~~~~~~~~^
+        total_timesteps,
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        progress_bar,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\76311\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\stable_baselines3\common\base_class.py", line 434, in _setup_learn
+    callback = self._init_callback(callback, progress_bar)
+  File "C:\Users\76311\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\stable_baselines3\common\base_class.py", line 378, in _init_callback
+    callback = CallbackList([callback, ProgressBarCallback()])
+                                       ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\76311\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\stable_baselines3\common\callbacks.py", line 709, in __init__
+    raise ImportError(
+    ...<3 lines>...
+    )
+ImportError: You must install tqdm and rich in order to use the progress bar callback. It is included if you install stable-baselines with the extra packages: `pip install stable-baselines3[extra]`

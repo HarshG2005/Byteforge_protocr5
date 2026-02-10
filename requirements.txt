@@ -1,9 +1,15 @@
 gymnasium
 miniworld
-stable-baselines3
+stable-baselines3[extra]
+sb3-contrib
 shimmy>=1.0.a0
 streamlit
 pandas
 plotly
 torch
 opencv-python
+matplotlib
+psutil
+pyyaml
+tensorboard
+numpy

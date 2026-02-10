@@ -1,0 +1,42 @@
+# Experiment Configuration: Exploration Reward
+# PPO with intrinsic exploration bonuses
+
+experiment:
+  name: "exploration"
+  description: "PPO with ExplorationRewardWrapper - intrinsic rewards for visiting new cells"
+  
+environment:
+  name: "MiniWorld-Maze-v0"
+  difficulty: "medium"
+
+training:
+  total_timesteps: 100000
+  n_envs: 4
+  
+  # PPO Hyperparameters
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+
+agent:
+  policy: "CnnPolicy"
+  use_memory: false
+  use_exploration_reward: true
+  
+exploration:
+  cell_size: 1.0
+  exploration_bonus: 0.5
+  coverage_thresholds:
+    - [0.25, 1.0]
+    - [0.50, 2.0]
+    - [0.75, 3.0]
+    - [1.00, 5.0]
+
+output:
+  model_prefix: "exploration"
+  save_freq: 10000

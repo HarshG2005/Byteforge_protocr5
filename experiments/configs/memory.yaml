@@ -1,0 +1,47 @@
+# Experiment Configuration: Memory-Augmented
+# PPO with MemoryCNN (CNN+LSTM) and exploration rewards
+
+experiment:
+  name: "memory"
+  description: "PPO with MemoryCNN feature extractor - temporal memory via LSTM"
+  
+environment:
+  name: "MiniWorld-Maze-v0"
+  difficulty: "medium"
+
+training:
+  total_timesteps: 100000
+  n_envs: 4
+  
+  # PPO Hyperparameters
+  learning_rate: 0.0003
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+
+agent:
+  policy: "CnnPolicy"
+  use_memory: true
+  use_exploration_reward: true
+  
+memory:
+  features_dim: 256
+  lstm_hidden_size: 256
+  num_lstm_layers: 1
+  
+exploration:
+  cell_size: 1.0
+  exploration_bonus: 0.5
+  coverage_thresholds:
+    - [0.25, 1.0]
+    - [0.50, 2.0]
+    - [0.75, 3.0]
+    - [1.00, 5.0]
+
+output:
+  model_prefix: "memory"
+  save_freq: 10000
